@@ -5,8 +5,11 @@ import mongoose from "mongoose";
 const OrigemSchema = new mongoose.Schema<IorigemDoRegistro>({
     tipoRegistro: {
         type: String,
-        enum: ["presencial","remoto"],
-        required: true
+        enum: {
+            values: ["presencial","remoto"],
+            message: "O tipo de registro deve ser presencial ou remoto"
+        },
+        required: [true,"O tipo de registro é obrigatório"],
     },
     local: {
         type: String,
