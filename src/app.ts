@@ -8,8 +8,8 @@ class App {
 
     constructor (){
         this.server = express();
-        this.router();
         this.middleares();
+        this.router();
     }
 
     private router(): void {

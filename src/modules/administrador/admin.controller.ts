@@ -4,9 +4,9 @@ import AdminService from "./admin.service.js";
 class AdminController {
 
     public async criarAdmin(req:Request, res: Response){
-        const {nome, email, cnpjEmpresa} = req.body ?? {};
+        const {nome, email, cnpjEmpresa, nomeEmpresa, nomeFantasia} = req.body ?? {};
 
-        const newAdmin = await AdminService.createAdmin({nome, email, cnpjEmpresa});
+        const newAdmin = await AdminService.createAdmin({nome, email, cnpjEmpresa, nomeEmpresa, nomeFantasia});
 
         return res.status(201).json(newAdmin);
     }
@@ -31,7 +31,7 @@ class AdminController {
     }
 
     public async updateAdmin (req:Request, res: Response){
-        const {nome, email, cnpjEmpresa} = req.body ?? {};
+        const {nome, email, cnpjEmpresa, nomeEmpresa, nomeFantasia} = req.body ?? {};
 
         const id = req.body.id ?? {};
 
@@ -41,7 +41,7 @@ class AdminController {
             });
         };
 
-        const newAdmin = await AdminService.updataAdmin(id, {nome, email, cnpjEmpresa});
+        const newAdmin = await AdminService.updataAdmin(id, {nome, email, cnpjEmpresa, nomeEmpresa, nomeFantasia});
 
         return res.status(200).json({
             menssagen: `Admin: ${newAdmin}. atualizado com sucesso!`

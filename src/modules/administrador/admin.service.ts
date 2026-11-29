@@ -1,35 +1,37 @@
 import { after } from "node:test";
-import Adiministrador from "./admin.modules.js";
+import Administrador from "./admin.modules.js";
 import type { Iadmin, ICreateAdminDTO, IUpdateAdminDTO} from "./admin.types.js"
 
 class AdminService {
     public async findAdmin(){
-        return await Adiministrador.find();
+        return await Administrador.find();
     }
 
     public async findAdminById(id:string){
-        return await Adiministrador.findById(id);
+        return await Administrador.findById(id);
     }
 
     public async createAdmin(data: ICreateAdminDTO){
-        const newAdmin = Adiministrador.create({
+        const newAdmin = Administrador.create({
             nome: data.nome,
             email: data.email,
-            cnpjEmpresa: data.cnpjEmpresa
+            cnpjEmpresa: data.cnpjEmpresa,
+            nomeEmpresa: data.nomeEmpresa,
+            nomeFantasia: data.nomeFantasia
         });
 
         return await newAdmin;
     }
 
     public async updataAdmin(id:string, data:IUpdateAdminDTO){
-        return await Adiministrador.findByIdAndUpdate(id,data,{
+        return await Administrador.findByIdAndUpdate(id,data,{
             returnDocument: 'after',
             runValidators: true
         });
     }
 
     public async deleteAdmin(id:string){
-        return await Adiministrador.findByIdAndDelete(id);
+        return await Administrador.findByIdAndDelete(id);
     }
 }
 

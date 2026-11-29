@@ -13,7 +13,17 @@ const adminSchema = new mongoose.Schema<Iadmin>({
         trim: true
     },
     cnpjEmpresa: {
-        type: Number,
+        type: String,
+        required: true,
+        trim: true
+    },
+    nomeEmpresa: {
+        type: String,
+        required: true,
+        trim: true
+    },
+    nomeFantasia: {
+        type: String,
         required: true,
         trim: true
     }
@@ -26,4 +36,4 @@ const adminSchema = new mongoose.Schema<Iadmin>({
 
 );
 
-export default mongoose.model<Iadmin>("Adiministrador",adminSchema);
+export default mongoose.model<Iadmin>("Administrador",adminSchema);
