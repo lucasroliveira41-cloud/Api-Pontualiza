@@ -14,7 +14,7 @@ class FuncController {
     public async findUsers(req:Request, res: Response){
         const users = await FuncService.findFunc();
         
-        res.status(200).json(users);
+        return res.status(200).json(users);
     }
 
     public async findUsersById (req:Request, res: Response){

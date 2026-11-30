@@ -35,4 +35,4 @@ class FuncService {
     }
 }
 
-export default new FuncService;
+export default new FuncService();
