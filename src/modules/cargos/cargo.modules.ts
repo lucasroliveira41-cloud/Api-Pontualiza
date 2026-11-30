@@ -1,7 +1,7 @@
 import type { Icargo } from "./cargo.types.js";
 import mongoose from "mongoose";
 
-const CargoShema = new mongoose.Schema<Icargo>({
+const CargoSchema = new mongoose.Schema<Icargo>({
     nome: {
         type: String,
         required: true,
@@ -16,4 +16,4 @@ const CargoShema = new mongoose.Schema<Icargo>({
     timestamps: true
 })
 
-export default mongoose.model<Icargo>("Cargos",CargoShema)
+export default mongoose.model<Icargo>("Cargos",CargoSchema)

@@ -1,4 +1,5 @@
-import type { Iponto } from "../ponto/ponto.types.js"
+import type { Types } from "mongoose"
+
 
 export interface IcreateFuncDTO{
     nome: string,
@@ -12,7 +13,7 @@ export interface Ifunc{
     nome: string,
     email: string,
     matricula: number,
-    cargo: string
+    cargo: Types.ObjectId,
     ativo: boolean
 }
 

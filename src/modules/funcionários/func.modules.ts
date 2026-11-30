@@ -13,17 +13,16 @@ const funcSchema = new mongoose.Schema<Ifunc>({
         trim: true
     },
     cargo: {
-        type: String,
+        type: mongoose.Schema.ObjectId,
         required: true,
-        trim: true
+        ref: "Cargos"
     },
     ativo: {
-        type: Boolean,
-        required: true
+        type: Boolean
     },
     matricula: {
         type: Number,
-        unique: true,
+        //unique: true,
         required: true
     },
 

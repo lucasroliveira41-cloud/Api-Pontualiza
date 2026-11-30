@@ -15,6 +15,12 @@ class CargoService {
         return await Cargos.find();
     }
 
+    public async findCargoAtivo(){
+        return await Cargos.find({
+            ativo: true
+        });
+    }
+
     public async findCargoById(id: string){
         return await Cargos.findById(id);
     }

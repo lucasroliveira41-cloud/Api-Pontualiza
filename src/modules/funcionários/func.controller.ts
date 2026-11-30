@@ -1,10 +1,17 @@
 import { type Request, type Response } from "express";
 import FuncService from "./func.service.js"
+import mongoose from "mongoose";
 
 
 class FuncController {
     public async createUsers (req:Request, res:Response){
         const {nome, email, matricula, cargo, ativo} = req.body ?? {};
+
+        if (!mongoose.isObjectIdOrHexString(cargo)) {
+            return res.status(400).json({
+                message: "Selecione um cargo válido."
+            });
+        }
 
         const newFunc = await FuncService.crateFunc({nome, email, matricula, cargo, ativo});
 
@@ -42,6 +49,12 @@ class FuncController {
                 menssage: "id invalido"
             });
         };
+
+        if (!mongoose.isObjectIdOrHexString(cargo)) {
+            return res.status(400).json({
+                message: "Selecione um cargo válido."
+            });
+        }
 
         const newFunc = await FuncService.updateFuncService(id,{
             nome, email, matricula, cargo, ativo

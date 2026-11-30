@@ -32,6 +32,7 @@ const PontoSchema = new mongoose.Schema<Iponto>({
     },
     tipo:{
         type: String,
+        enum: ["Entrada", "Saída"],
         required: true,
         trim:true
     },

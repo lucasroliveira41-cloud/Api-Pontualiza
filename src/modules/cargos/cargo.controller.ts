@@ -16,6 +16,12 @@ class CargoController {
         return res.status(200).json(cargos)
     }
 
+    public async findCargoAtivo(req: Request, res: Response){
+        const cargos = await CargoService.findCargoAtivo();
+
+        return res.status(200).json(cargos)
+    }
+
     public async findCargoById(req: Request, res: Response){
         const id = req.params.id ?? {};
 

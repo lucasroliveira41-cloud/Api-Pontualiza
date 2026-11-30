@@ -1,6 +1,9 @@
 import type { Iponto,IcreatePontoDTO,IupdatePontoDTO } from "./ponto.types.js";
 import Ponto from "./ponto.modules.js"
 
+import Funcionario from "../funcionários/func.modules.js";
+import mongoose from "mongoose";
+
 class PontoService{
     public async novoRegistro(data:IcreatePontoDTO){
         if(
@@ -8,6 +11,22 @@ class PontoService{
             !data.origem.local?.trim()
         ){
             throw new Error("O local é obrigatório para registros remotos")
+        }
+
+        const local = data.origem.local?.trim();
+
+        if (!mongoose.isValidObjectId(data.funcionarioId)) {
+            throw new Error("ID do funcionário inválido.");
+        }
+
+        const funcionario = await Funcionario.findById(data.funcionarioId);
+
+        if (!funcionario) {
+            throw new Error("Funcionário não encontrado.");
+        }
+
+        if (!data.origem) {
+            throw new Error("A origem do registro é obrigatória.");
         }
         
         const registro = await Ponto.create({
@@ -17,8 +36,8 @@ class PontoService{
             observacao: data.observacao ?? "",
             origem: {
                 tipoRegistro: data.origem.tipoRegistro,
-                ...(data.origem.tipoRegistro === "remoto" && {
-                    local: data.origem.local?.trim()
+                ...(data.origem.tipoRegistro === "remoto" && local && {
+                    local: local
                 })
         }});
 
